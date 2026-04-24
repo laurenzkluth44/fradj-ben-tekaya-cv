@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fradj Ben Tekaya | KW Sports</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --ink: #0b0f14;
+      --muted: #5f6773;
+      --line: #d9e0ea;
+      --blue: #1146b8;
+      --blue-dark: #0d2f7a;
+      --blue-soft: #edf3ff;
+      --black: #0a0a0a;
+      --max: 1240px;
+      --shadow: 0 20px 50px rgba(9, 18, 34, 0.08);
+      --radius-xl: 32px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(17, 70, 184, 0.08), transparent 22%),
+        linear-gradient(180deg, #f6f8fb 0%, #eef2f7 100%);
+      line-height: 1.45;
+    }
+
+    img, video { display: block; max-width: 100%; }
+
+    a {
+      color: var(--blue-dark);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .shell {
+      width: min(var(--max), calc(100% - 28px));
+      margin: 0 auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(243, 245, 248, 0.92);
+      border-bottom: 1px solid rgba(11, 15, 20, 0.06);
+    }
+
+    .header-inner {
+      width: min(var(--max), calc(100% - 28px));
+      margin: 0 auto;
+      padding: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-transform: uppercase;
+    }
+
+    .brand-kicker,
+    .eyebrow,
+    .section-kicker,
+    .mini-label,
+    .table-head,
+    .source-index {
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .brand-kicker, .mini-label, .section-kicker, .table-head, .source-index { color: var(--muted); }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .header-tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--black);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .page {
+      padding: 28px 0 52px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+      padding: 30px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--black) 0%, var(--black) 42%, var(--blue) 100%);
+    }
+
+    .portrait-wrap {
+      position: relative;
+      min-height: 540px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid #d6deea;
+      background:
+        linear-gradient(180deg, rgba(17, 70, 184, 0.16) 0%, rgba(17, 70, 184, 0.03) 34%, #ffffff 100%);
+    }
+
+    .portrait-wrap::after {
+      content: "";
+      position: absolute;
+      inset: auto -12% -34% -12%;
+      height: 64%;
+      background: radial-gradient(circle at center, rgba(17, 70, 184, 0.16), rgba(17, 70, 184, 0));
+      pointer-events: none;
+    }
+
+    .portrait {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      padding: 16px 10px 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: var(--black);
+      color: #ffffff;
+    }
+
+    .eyebrow.alt {
+      background: var(--blue);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(44px, 7vw, 82px);
+      line-height: 0.92;
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
+      max-width: 760px;
+    }
+
+    .hero-meta {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .summary {
+      margin-top: 18px;
+      padding: 20px 22px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--black) 0%, #15243d 100%);
+      color: #ffffff;
+    }
+
+    .summary .mini-label { color: rgba(255,255,255,0.7); }
+
+    .summary p {
+      margin: 10px 0 0;
+      font-size: 17px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 16px;
+    }
+
+    .stat-value {
+      margin-top: 8px;
+      font-size: 34px;
+      line-height: 0.98;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+    }
+
+    .section-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .section-card {
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .full {
+      margin-top: 22px;
+    }
+
+    .section-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #fafcff 0%, #f6f8fc 100%);
+    }
+
+    .section-title {
+      margin-top: 6px;
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .section-body {
+      padding: 22px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .info-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+      padding: 14px;
+    }
+
+    .info-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .info-value {
+      margin-top: 8px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .detail-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .detail-key {
+      max-width: 60%;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .detail-value {
+      text-align: right;
+      font-weight: 800;
+    }
+
+    .video-meta {
+      display: grid;
+      grid-template-columns: 2.4fr 1fr 0.9fr;
+      gap: 16px;
+      align-items: start;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .video-meta:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .embed-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .embed-card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .embed-box {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: linear-gradient(135deg, rgba(17, 70, 184, 0.12), rgba(17, 70, 184, 0.03));
+    }
+
+    .embed-placeholder,
+    .embed-box iframe,
+    .embed-box video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .embed-box video {
+      object-fit: cover;
+      background: #000;
+    }
+
+    .embed-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .embed-body {
+      padding: 16px;
+    }
+
+    .embed-title {
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .footnote {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .sources {
+      margin-top: 22px;
+      padding: 20px 22px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #fff 0%, #f8fbff 100%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .sources-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .source-item {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .source-index {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--black);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 1080px) {
+      .hero,
+      .section-grid,
+      .stats-grid,
+      .info-grid,
+      .embed-grid,
+      .video-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-wrap {
+        min-height: 420px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .shell,
+      .header-inner {
+        width: min(var(--max), calc(100% - 16px));
+      }
+
+      .hero,
+      .section-head,
+      .section-body,
+      .sources {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .hero {
+        padding-top: 20px;
+        padding-bottom: 20px;
+      }
+
+      .brand img {
+        height: 42px;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      .hero-meta,
+      .summary p {
+        font-size: 15px;
+      }
+
+      .header-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="kwsports-logo.png" alt="KW Sports Logo" />
+        <div class="brand-copy">
+          <div class="brand-kicker">KW Sports</div>
+          <div class="brand-title">Player CV</div>
+        </div>
+      </div>
+      <div class="header-tag">Fradj Ben Tekaya | Season 25/26</div>
+    </div>
+  </header>
+
+  <main class="shell page">
+    <section class="hero">
+      <div class="portrait-wrap">
+        <img class="portrait" src="fradj-ben-tekaya.jpg" alt="Fradj Ben Tekaya" />
+      </div>
+
+      <div class="hero-content">
+        <div class="eyebrow-row">
+          <span class="eyebrow">KW Sports</span>
+          <span class="eyebrow alt">Player CV</span>
+        </div>
+
+        <h1>Fradj Ben Tekaya</h1>
+        <div class="hero-meta">Position: GK &nbsp;&nbsp; Date of Birth: 29.04.1998</div>
+
+        <div class="summary">
+          <div class="mini-label">Profile</div>
+          <p>Top-level Tunisian goalkeeper currently performing among the leading shot-stoppers in Liga ASOBAL, both in total saves and save percentage. Brings consistent impact between the posts with strong presence across multiple shooting zones. Proven at the highest level with regular contributions that stabilize team defense and shift momentum through key saves.</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-label">Games Asobal 25/26</div>
+            <div class="stat-value">25</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">All Saves / %</div>
+            <div class="stat-value">200 / 29%</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">9m Saves / %</div>
+            <div class="stat-value">71 / 40%</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">6m Saves / %</div>
+            <div class="stat-value">109 / 26%</div>
+          </article>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-label">7m Saves / %</div>
+            <div class="stat-value">10 / 27%</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-grid">
+      <article class="section-card">
+        <div class="section-head">
+          <div class="section-kicker">Profile</div>
+          <div class="section-title">Personal Information</div>
+        </div>
+        <div class="section-body">
+          <div class="info-grid">
+            <div class="info-card">
+              <div class="mini-label">Player Name</div>
+              <div class="info-value">Fradj Ben Tekaya</div>
+            </div>
+            <div class="info-card">
+              <div class="mini-label">Nationality</div>
+              <div class="info-value">Tunisia</div>
+            </div>
+            <div class="info-card">
+              <div class="mini-label">Position</div>
+              <div class="info-value">Goalkeeper</div>
+            </div>
+            <div class="info-card">
+              <div class="mini-label">Height</div>
+              <div class="info-value">192cm</div>
+            </div>
+            <div class="info-card wide">
+              <div class="mini-label">Current Club</div>
+              <div class="info-value">Club Balonmano Bada Huesca (Spain)</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="section-card">
+        <div class="section-head">
+          <div class="section-kicker">Career</div>
+          <div class="section-title">Career Path</div>
+        </div>
+        <div class="section-body">
+          <div class="detail-list">
+            <div class="detail-row"><div class="detail-key">Youth Development</div><div class="detail-value">Aigle Sportif de Teboulba (Tunisia)</div></div>
+            <div class="detail-row"><div class="detail-key">2022–2023</div><div class="detail-value">Rebi Balonmano Cuenca (Spain)</div></div>
+            <div class="detail-row"><div class="detail-key">2023–2025</div><div class="detail-value">Angel Ximenez Puente Genil (Spain)</div></div>
+            <div class="detail-row"><div class="detail-key">Current Club</div><div class="detail-value">Club Balonmano Bada Huesca (Spain)</div></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-grid">
+      <article class="section-card">
+        <div class="section-head">
+          <div class="section-kicker">Achievements</div>
+          <div class="section-title">Club Career</div>
+        </div>
+        <div class="section-body">
+          <div class="detail-list">
+            <div class="detail-row"><div class="detail-key">2022–2023</div><div class="detail-value">League Runner-up</div></div>
+            <div class="detail-row"><div class="detail-key">2022–2023</div><div class="detail-value">3rd place Copa ASOBAL</div></div>
+            <div class="detail-row"><div class="detail-key">2022–2023</div><div class="detail-value">EHF European competition participation</div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="section-card">
+        <div class="section-head">
+          <div class="section-kicker">National Team</div>
+          <div class="section-title">International Career</div>
+        </div>
+        <div class="section-body">
+          <div class="detail-list">
+            <div class="detail-row"><div class="detail-key">IHF Men's World Championship</div><div class="detail-value">Egypt 2021</div></div>
+            <div class="detail-row"><div class="detail-key">Olympic Qualification Tournament</div><div class="detail-value">Budapest, Hungary 2024</div></div>
+            <div class="detail-row"><div class="detail-key">IHF Men's World Championship</div><div class="detail-value">Denmark / Norway / Croatia 2025</div></div>
+            <div class="detail-row"><div class="detail-key">African Men's Championship</div><div class="detail-value">Rwanda 2026 – Runner-up</div></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-card full">
+      <div class="section-head">
+        <div class="section-kicker">Media</div>
+        <div class="section-title">Video Material</div>
+      </div>
+      <div class="section-body">
+        <div class="detail-list">
+          <div class="detail-row"><div class="detail-key">Teaser Clip</div><div class="detail-value">2026_Game_Winner_Fradj_Ben_Tekaya.mp4</div></div>
+        </div>
+
+        <div class="embed-grid">
+          <article class="embed-card">
+            <div class="embed-box">
+              <video controls preload="metadata">
+                <source src="2026_Game_Winner_Fradj_Ben_Tekaya.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="embed-body">
+              <div class="embed-title">Teaser Clip</div>
+              <div class="footnote">Game Winner / Main teaser clip</div>
+            </div>
+          </article>
+
+          <article class="embed-card">
+            <div class="embed-box">
+              <video controls preload="metadata">
+                <source src="2025_Video_Fradj Ben Tekaya_Tunesia_vs_Germany.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="embed-body">
+              <div class="embed-title">Tunisia vs Germany</div>
+              <div class="footnote">IHF World Championship | 25.01.2025</div>
+            </div>
+          </article>
+
+          <article class="embed-card">
+            <div class="embed-box">
+              <video controls preload="metadata">
+                <source src="2025_Video_Fradj_Ben_Tekaya_Huesca_vs_Barca.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="embed-body">
+              <div class="embed-title">Huesca vs Barça</div>
+              <div class="footnote">Liga ASOBAL | 30.11.2025</div>
+            </div>
+          </article>
+
+            <article class="embed-card">
+            <div class="embed-box">
+                <div class="embed-placeholder">
+                <a href="https://drive.google.com/file/d/1LSMilLwHggrhiHPCIgKikv62EY5Za9QI/view?usp=drive_link" target="_blank" class="video-link">
+                    ▶ Watch Full Video
+                </a>
+                </div>
+            </div>
+            </article>
+            <div class="embed-body">
+              <div class="embed-title">Huesca vs Aranda</div>
+              <div class="footnote">Liga ASOBAL | 14.02.2026</div>
+            </div>
+          </article>
+        </div>
+
+        <div style="height: 20px"></div>
+
+        <div class="table-head">Opponent / Competition</div>
+        <div class="video-meta">
+          <div>36th Liga Nexus Energia Asobal: Tubos Aranda Villa de Aranda vs. Bada Huesca</div>
+          <div>14.02.2026</div>
+          <div>Embedded above</div>
+        </div>
+        <div class="video-meta">
+          <div>36th Liga Nexus Energia Asobal: Bada Huesca vs. Barça</div>
+          <div>30.11.2025</div>
+          <div>Embedded above</div>
+        </div>
+        <div class="video-meta">
+          <div>IHF World Championship: Germany vs. Tunisia</div>
+          <div>25.01.2025</div>
+          <div>Embedded above</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <div class="section-kicker">Contact</div>
+      <div class="section-title" style="font-size: 22px; margin-top: 6px;">Player Agent</div>
+
+      <div class="sources-list">
+        <div class="source-item">
+          <div class="source-index">→</div>
+          <div><strong>Name:</strong> Dr. Peter Kluth</div>
+        </div>
+        <div class="source-item">
+          <div class="source-index">→</div>
+          <div><strong>Email:</strong> <a href="mailto:peter.kluth@kwsports.de">peter.kluth@kwsports.de</a></div>
+        </div>
+        <div class="source-item">
+          <div class="source-index">→</div>
+          <div><strong>Phone:</strong> +49 151 15015222</div>
+        </div>
+        <div class="source-item">
+          <div class="source-index">→</div>
+          <div><strong>Website:</strong> <a href="https://www.kwsports.de" target="_blank">www.kwsports.de</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
